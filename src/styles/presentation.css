@@ -1,0 +1,271 @@
+/* ============================================================
+   PENLIVE - Presentation Player Styles
+   Copyright (c) 2026 Er. Raju Kumawat. All rights reserved.
+   ============================================================ */
+
+.presentation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Slide Stage */
+.presentation-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.presentation-stage > div {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Controls Bar */
+.presentation-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  transition: opacity 300ms;
+}
+
+.presentation-controls.auto-hide {
+  opacity: 0.3;
+}
+
+.presentation-controls.auto-hide:hover {
+  opacity: 1;
+}
+
+.pres-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 150ms;
+}
+
+.pres-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.pres-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.pres-btn--close {
+  width: 36px;
+  font-size: 24px;
+  background: rgba(232, 57, 47, 0.3);
+}
+
+.pres-btn--close:hover {
+  background: rgba(232, 57, 47, 0.6);
+}
+
+.pres-slide-counter {
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  min-width: 60px;
+  text-align: center;
+}
+
+.pres-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 4px;
+}
+
+/* Thumbnails */
+.presentation-thumbnails {
+  display: flex;
+  gap: 8px;
+  padding: 8px 20px;
+  background: rgba(0, 0, 0, 0.9);
+  overflow-x: auto;
+  max-height: 100px;
+}
+
+.pres-thumb {
+  position: relative;
+  width: 120px;
+  height: 68px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  flex-shrink: 0;
+  transition: all 150ms;
+}
+
+.pres-thumb:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.pres-thumb.active {
+  border-color: var(--color-primary);
+}
+
+.pres-thumb__number {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 10px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 1px 4px;
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.pres-thumb__preview {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  transform: scale(0.15);
+  transform-origin: top left;
+  width: 800px;
+}
+
+.pres-thumb__preview > div {
+  width: 800px;
+  height: 450px;
+}
+
+/* Fullscreen mode */
+.presentation-overlay.fullscreen .presentation-controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 501;
+}
+
+/* Editor */
+.presentation-editor {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+  width: 500px;
+  max-height: 80vh;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 600;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pres-editor__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.pres-editor__header h3 {
+  font-size: var(--fs-md);
+}
+
+.pres-editor__header button {
+  color: #fff;
+  font-size: 20px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+}
+
+.pres-editor__body {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.pres-editor__body label {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+#pres-editor-code {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  resize: vertical;
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.pres-editor__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pres-editor__btn {
+  flex: 1;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.pres-editor__btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* Provider badge */
+.ai-provider-badge {
+  padding: 6px 12px;
+  background: var(--color-surface-alt);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-align: center;
+}

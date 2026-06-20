@@ -1,0 +1,467 @@
+/* ============================================================
+   PENLIVE - Responsive Design & Final UI Polish
+   Copyright (c) 2026 Er. Raju Kumawat. All rights reserved.
+   Works on: Desktop, Laptop, Tablet, Mobile
+   ============================================================ */
+
+/* ============================================================
+   ALL PANELS HIDDEN BY DEFAULT - Show on demand
+   ============================================================ */
+.fullscreen-mode .browser-panel,
+.fullscreen-mode .liveclass-panel,
+.fullscreen-mode .file-viewer,
+.fullscreen-mode .board-color-panel,
+.fullscreen-mode .cursor-fx-panel,
+.fullscreen-mode .template-panel,
+.fullscreen-mode .stamp-panel,
+.fullscreen-mode .customize-panel,
+.fullscreen-mode .ai-assistant-panel,
+.fullscreen-mode .subject-tools-panel,
+.fullscreen-mode .presentation-overlay,
+.fullscreen-mode .context-menu,
+.fullscreen-mode .shortcuts-overlay,
+.fullscreen-mode .command-palette,
+.fullscreen-mode .welcome-overlay,
+.fullscreen-mode .about-modal,
+.fullscreen-mode .group-context-menu,
+.fullscreen-mode .dock-context-menu,
+.fullscreen-mode .snap-indicator,
+.fullscreen-mode .floating-tool-btn,
+.fullscreen-mode .focus-mode-indicator {
+  z-index: 9999;
+}
+
+/* Dropzone hidden by default in fullscreen */
+.fullscreen-mode #video-dropzone {
+  display: none !important;
+}
+
+/* Canvas empty hint centered */
+.fullscreen-mode .canvas-empty-hint {
+  z-index: 5;
+}
+
+/* ============================================================
+   RESPONSIVE: DESKTOP (1280px+)
+   ============================================================ */
+@media (min-width: 1280px) {
+  .minimal-toolbar {
+    left: 12px;
+    top: 12px;
+  }
+
+  .bottom-toolbar {
+    max-width: 600px;
+  }
+
+  .btb-btn__label {
+    display: inline;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE: LAPAPTOP (1024px - 1279px)
+   ============================================================ */
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .minimal-toolbar {
+    left: 8px;
+    top: 8px;
+    width: 48px;
+    padding: 8px 6px;
+  }
+
+  .min-tool {
+    width: 36px;
+    height: 36px;
+  }
+
+  .btb-btn__label {
+    display: none;
+  }
+
+  .btb-btn {
+    min-width: 40px;
+    padding: 6px 8px;
+  }
+
+  .bottom-toolbar {
+    max-width: 400px;
+    padding: 4px 8px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE: TABLET (768px - 1023px)
+   ============================================================ */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .minimal-toolbar {
+    left: 4px;
+    top: 4px;
+    width: 44px;
+    padding: 6px 4px;
+    gap: 4px;
+  }
+
+  .min-tool {
+    width: 32px;
+    height: 32px;
+  }
+
+  .min-tool svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .min-color-swatch {
+    width: 20px;
+    height: 20px;
+  }
+
+  #min-color {
+    width: 28px;
+    height: 24px;
+  }
+
+  .min-more-btn,
+  .min-action-btn,
+  .min-screen-btn,
+  .min-analyze-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .min-divider {
+    margin: 1px 0;
+  }
+
+  .btb-btn__label {
+    display: none;
+  }
+
+  .btb-btn {
+    min-width: 36px;
+    padding: 4px 6px;
+  }
+
+  .bottom-toolbar {
+    max-width: 100%;
+    left: 0;
+    right: 0;
+    transform: none;
+    border-radius: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .bottom-toolbar:hover {
+    transform: none;
+  }
+
+  /* Panels take full width on tablet */
+  .ai-assistant-panel,
+  .subject-tools-panel,
+  .analysis-panel {
+    width: calc(100% - 20px) !important;
+    right: 10px !important;
+    left: 10px !important;
+    max-height: 70vh;
+  }
+
+  .browser-panel {
+    width: calc(100% - 20px) !important;
+    left: 10px !important;
+    height: 60vh;
+  }
+
+  .liveclass-panel {
+    width: calc(100% - 20px) !important;
+    right: 10px !important;
+  }
+
+  .file-viewer {
+    width: calc(100% - 20px) !important;
+    left: 10px !important;
+  }
+
+  .presentation-editor {
+    width: calc(100% - 20px) !important;
+    right: 10px !important;
+  }
+
+  .panel--right {
+    width: 280px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE: MOBILE (767px and below)
+   ============================================================ */
+@media (max-width: 767px) {
+  /* Minimal toolbar becomes horizontal bottom bar */
+  .minimal-toolbar {
+    left: 50%;
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+    flex-direction: row;
+    width: auto;
+    max-width: 100%;
+    padding: 6px 10px;
+    gap: 6px;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    opacity: 0.4;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .minimal-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .minimal-toolbar:hover {
+    opacity: 1;
+  }
+
+  .min-tools {
+    flex-direction: row;
+  }
+
+  .min-divider {
+    width: 1px;
+    height: 24px;
+  }
+
+  .min-color-row {
+    flex-direction: row;
+  }
+
+  .min-size-row {
+    flex-direction: row;
+  }
+
+  #min-size {
+    width: 60px;
+    writing-mode: horizontal-tb;
+    direction: ltr;
+    transform: none;
+  }
+
+  .min-dropdown {
+    left: 50%;
+    transform: translateX(-50%);
+    top: auto;
+    bottom: 60px;
+    width: calc(100% - 20px);
+    max-height: 300px;
+  }
+
+  /* Bottom toolbar hidden on mobile (minimal toolbar replaces it) */
+  .bottom-toolbar {
+    display: none !important;
+  }
+
+  /* Panels take full screen on mobile */
+  .ai-assistant-panel,
+  .subject-tools-panel,
+  .analysis-panel,
+  .browser-panel,
+  .liveclass-panel,
+  .file-viewer,
+  .presentation-editor {
+    width: 100% !important;
+    right: 0 !important;
+    left: 0 !important;
+    top: 0 !important;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .panel--right {
+    width: 100% !important;
+    height: 100vh;
+  }
+
+  /* Presentation controls smaller */
+  .pres-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Splash screen adjustments */
+  .splash-screen__title {
+    font-size: 36px;
+  }
+
+  .splash-screen__logo-img {
+    width: 90px;
+    height: 90px;
+  }
+
+  /* Command palette full width */
+  .command-palette__dialog {
+    width: 95%;
+  }
+
+  /* Modal full width */
+  .modal__content {
+    margin: 10px;
+    max-width: none;
+  }
+
+  /* AI settings full screen */
+  .ai-settings-modal__dialog,
+  .ai-response-modal__dialog {
+    width: 95%;
+    max-height: 90vh;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE: SMALL MOBILE (480px and below)
+   ============================================================ */
+@media (max-width: 480px) {
+  .minimal-toolbar {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+
+  .min-tool {
+    width: 28px;
+    height: 28px;
+  }
+
+  .min-tool svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .min-color-swatch {
+    width: 18px;
+    height: 18px;
+  }
+
+  #min-color {
+    width: 24px;
+    height: 20px;
+  }
+
+  .splash-screen__title {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+
+  .splash-screen__logo-img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .splash-screen__tagline {
+    font-size: 14px;
+  }
+
+  .splash-screen__author {
+    font-size: 14px;
+  }
+}
+
+/* ============================================================
+   TOUCH OPTIMIZATIONS
+   ============================================================ */
+@media (pointer: coarse) {
+  /* Larger touch targets */
+  .min-tool,
+  .min-more-btn,
+  .min-action-btn,
+  .min-screen-btn,
+  .min-analyze-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .btb-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .pres-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Prevent text selection on touch */
+  .minimal-toolbar,
+  .bottom-toolbar {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* ============================================================
+   HIGH DPI / RETINA DISPLAY
+   ============================================================ */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .splash-screen__logo-img,
+  .titlebar__logo img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+/* ============================================================
+   DARK MODE RESPONSIVE FIXES
+   ============================================================ */
+body.theme-dark.fullscreen-mode .minimal-toolbar {
+  background: rgba(26, 31, 41, 0.95);
+}
+
+body.theme-dark.fullscreen-mode .bottom-toolbar {
+  background: rgba(26, 31, 41, 0.9);
+}
+
+/* ============================================================
+   REDUCED MOTION (Accessibility)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .splash-screen {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  .minimal-toolbar,
+  .bottom-toolbar,
+  .panel--right,
+  .titlebar,
+  .toolbar--left,
+  .statusbar,
+  .ai-assistant-panel,
+  .subject-tools-panel,
+  .browser-panel,
+  .liveclass-panel,
+  .file-viewer,
+  .presentation-overlay {
+    display: none !important;
+  }
+
+  .canvas-area {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  #board-canvas {
+    max-width: 100%;
+    height: auto;
+  }
+}

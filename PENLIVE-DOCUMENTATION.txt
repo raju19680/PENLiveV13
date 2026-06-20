@@ -1,0 +1,354 @@
+=================================================================
+  PENLIVE v1.0.0 — COMPLETE DOCUMENTATION
+  Professional Drawing, Recording & Whiteboard Software
+  Copyright (c) 2026 Er. Raju Kumawat. All rights reserved.
+=================================================================
+
+TABLE OF CONTENTS
+=================
+1. Introduction
+2. System Requirements
+3. Installation
+4. Features List (65+)
+5. How to Use Each Feature
+6. AI Assistant Setup
+7. Keyboard Shortcuts
+8. Build Instructions (EXE)
+9. GitHub Actions Setup
+10. Troubleshooting
+11. License & Copyright
+
+-----------------------------------------------------------------
+
+1. INTRODUCTION
+===============
+PENLIVE is a lightweight, professional desktop application that
+combines the best of Epic Pen, OBS Studio, Microsoft Whiteboard,
+Camtasia, and Snagit into a single app.
+
+Built with: Tauri 2.0 (Rust) + Vanilla JavaScript
+App Size: ~15 MB (EXE)
+Modules: 37 JavaScript modules
+Stylesheets: 14 CSS files
+Features: 65+
+
+-----------------------------------------------------------------
+
+2. SYSTEM REQUIREMENTS
+======================
+OS: Windows 10/11 64-bit
+RAM: 4 GB minimum (8 GB recommended)
+Disk: 200 MB free
+GPU: DirectX 11 (for hardware acceleration)
+Runtime: WebView2 (pre-installed on Windows 11)
+
+-----------------------------------------------------------------
+
+3. INSTALLATION
+===============
+Method 1: Download EXE
+- Download PENLIVE-Setup.exe
+- Double-click to install
+- Launch from Start Menu
+
+Method 2: Portable
+- Download penlive.exe
+- Double-click to run (no install needed)
+
+Method 3: Build from Source
+- See Section 8 below
+
+-----------------------------------------------------------------
+
+4. FEATURES LIST (65+)
+======================
+
+DRAWING TOOLS (17):
+- Pen, Highlighter, Eraser, Fading Ink
+- Line, Rectangle, Circle, Arrow, Triangle
+- Text, Sticky Note, Callout, Numbered Step
+- Blur, Fill Bucket, Lasso, Stamp
+
+RECORDING (12):
+- Screen + Webcam + Microphone + System Audio
+- Pause/Resume, Countdown, Watermark
+- Replay Buffer, Scheduled Recording, Auto-stop
+- Quality: 720p/1080p/1440p/4K
+- Formats: WebM, MP4, GIF
+- Video Editor: Trim, Cut, Add Text Overlay
+
+AI ASSISTANT (8):
+- Universal API Support (Gemini, OpenAI, Claude, Mistral, Groq, Ollama)
+- Screen MCQ Answer (capture screen → AI answers)
+- Board to Printed Notes (handwriting → clean notes)
+- 3D Model Generation
+- Subject-specific Help (Math, Physics, Chemistry, Biology, CS)
+- Chat History Save & Export
+- Vision AI (image analysis)
+
+PRESENTATION (6):
+- HTML/CSS/JS Slide Player
+- AI-generated Presentations
+- Slide Editor (inline code)
+- Next/Prev/Play/Fullscreen Controls
+- Thumbnails Navigation
+- Export as Standalone HTML
+
+SUBJECT TOOLS (6 subjects):
+- Math: Calculator, Symbols, Graph Paper, Geometry
+- Physics: Force Vectors, Circuit Symbols, Formulas
+- Chemistry: Periodic Table, Molecule Guide, Bond Types
+- Biology: Cell Diagram, Anatomy
+- Computer Science: Flowcharts, Algorithms, Binary Converter
+- General: Basic tools
+
+SMART BOARD (8):
+- Multi-page Support
+- Undo/Redo (50 steps)
+- Sticky Notes (5 colors)
+- 8 Background Templates
+- Board Color Picker (8 presets + custom)
+- Image Import (drag-drop)
+- PDF Export (all pages)
+- Print Support (with iframe fallback)
+
+UI/UX (15):
+- Full Screen Canvas (no titlebar, no menu)
+- Minimal Floating Toolbar (3 essential tools)
+- More Tools Dropdown (shapes, text, advanced)
+- All Panels Hidden (show on demand)
+- Auto-hide Toolbar (fades while drawing)
+- Right Panel Auto-hide (hover to show)
+- Bottom Toolbar Auto-hide
+- Dark Mode + 6 Accent Colors
+- Hindi/English Language Toggle
+- Responsive (Desktop/Tablet/Mobile)
+- Touch Optimization (44px targets)
+- Reduced Motion Support
+- High DPI/Retina Support
+- Splash Screen with Logo
+- Welcome/Onboarding Screen
+
+WINDOW CONTROLS (7):
+- Minimize, Maximize/Restore, Close
+- Custom Menu Bar (7 menus: File/Edit/View/Insert/Tools/Record/Help)
+- Focus Mode (hide all UI)
+- Command Palette (Ctrl+K — VS Code style)
+- Dynamic Toolbar (drag-drop groups, customize)
+- Dockable Panels (5 positions: left/right/top/bottom/floating)
+- Window Drag from Titlebar
+
+ADVANCED FEATURES (8):
+- Built-in Browser (iframe with navigation)
+- Live Class (create/join, chat, Zoom/Meet/Teams links)
+- Universal File Viewer (images, videos, audio, PDF, code)
+- Screenshot Analysis (AI + OCR + Color extraction)
+- OCR Text Extraction (Tesseract.js — no AI needed)
+- 3D Model Viewer (Three.js — Cube, Sphere, DNA, Solar System, Molecule)
+- Cloud Sync (Google Drive, OneDrive, Dropbox)
+- Multi-user Collaboration (session code, shared board)
+
+OTHER (5):
+- Snipping Tool (region capture)
+- Cursor Effects (highlight, spotlight, magnifier, click ripple)
+- Laser Pointer (glowing trail)
+- Overlay Mode (Epic Pen style — draw on any app)
+- Statistics Dashboard (recordings, time, storage, activity)
+
+-----------------------------------------------------------------
+
+5. HOW TO USE EACH FEATURE
+==========================
+
+DRAWING:
+1. Select tool from minimal toolbar (left side)
+2. Choose color and brush size
+3. Click and drag on canvas to draw
+
+MORE TOOLS:
+1. Click ⋮ button on toolbar
+2. Select from: Shapes, Text, Advanced, Quick Actions
+
+RECORDING:
+1. Hover bottom edge → bottom toolbar appears
+2. Click 🔴 Record button
+3. Select screen/webcam/mic sources
+4. Choose quality (720p/1080p/4K)
+5. Click Start → 3-2-1 countdown → recording
+6. Click Stop → file downloads automatically
+
+AI ASSISTANT:
+1. Click 🤖 AI button (bottom toolbar)
+2. Click ⚙️ Settings → select provider → paste API key
+3. Use Quick Actions or chat
+
+PRESENTATION:
+1. Click 📊 PPT button
+2. Use ← → arrows to navigate
+3. Click ✏️ to edit slides
+4. Click ⬇ to export HTML
+
+OCR:
+1. Click 📝 OCR button
+2. Text from board is extracted
+3. Copy, save, or insert to board
+
+3D VIEWER:
+1. Click 🔬 3D button
+2. Select model type (cube, sphere, DNA, etc.)
+3. Drag to rotate, scroll to zoom
+4. Click 📷 to screenshot
+
+VIDEO EDITOR:
+1. Click 🎬 Edit button
+2. Load video file
+3. Set trim start/end times
+4. Add text overlay
+5. Click Export → WebM file downloads
+
+CLOUD SYNC:
+1. Click ☁️ Sync button
+2. Choose Google Drive/OneDrive/Dropbox
+3. Board screenshot downloads
+4. Cloud provider opens → upload file
+
+COLLABORATION:
+1. Click 👥 Collab button
+2. Session code generated
+3. Share code with others
+4. They join via Live Class panel
+
+-----------------------------------------------------------------
+
+6. AI ASSISTANT SETUP
+=====================
+Supported Providers:
+1. Google Gemini (FREE) — https://aistudio.google.com/apikey
+2. Groq (FREE, very fast) — https://console.groq.com/keys
+3. Mistral AI (Free tier) — https://console.mistral.ai
+4. OpenAI GPT-4 (Paid) — https://platform.openai.com/api-keys
+5. Anthropic Claude (Paid) — https://console.anthropic.com
+6. Ollama (Local, Free, Offline) — https://ollama.ai
+7. Custom API (Any OpenAI-compatible)
+
+Steps:
+1. Get API key from provider website
+2. Open PENLIVE → 🤖 AI button → ⚙️ Settings
+3. Select provider
+4. Paste API key
+5. Click Save
+6. Start using AI features!
+
+-----------------------------------------------------------------
+
+7. KEYBOARD SHORTCUTS
+=====================
+Ctrl+K        Command Palette
+Ctrl+Shift+A  AI Assistant
+Ctrl+Shift+R  Toggle Recording
+Ctrl+Shift+S  Screenshot
+Ctrl+Shift+X  Snipping Tool
+Ctrl+Shift+O  Overlay Mode
+Ctrl+Shift+T  Toggle Theme
+Ctrl+Shift+P  Pen Tool
+Ctrl+Shift+H  Highlighter
+Ctrl+Shift+E  Eraser
+Ctrl+Z        Undo
+Ctrl+Y        Redo
+Ctrl+N        New Page
+Ctrl+P        Print
+Ctrl+B        Toggle Toolbar
+Ctrl+J        Toggle Right Panel
+Ctrl+O        Open File
+Ctrl++        Zoom In
+Ctrl+-        Zoom Out
+Ctrl+0        Reset Zoom
+P             Pen
+H             Highlighter
+E             Eraser
+T             Text
+L             Line
+R             Rectangle
+C             Circle
+A             Arrow
+F             Focus Mode
+F11           Fullscreen
+?             Show Shortcuts
+Esc           Exit/Close
+
+-----------------------------------------------------------------
+
+8. BUILD INSTRUCTIONS (EXE)
+===========================
+Prerequisites:
+- Node.js 18+ (https://nodejs.org)
+- Rust (https://rustup.rs)
+- Visual Studio C++ Build Tools
+  (https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+  Select: "Desktop development with C++"
+
+Steps:
+1. Download PENLIVE source ZIP
+2. Extract to folder
+3. Open CMD in folder
+4. Run: npm install
+5. Run: npm run tauri build
+6. Wait 10-15 minutes
+7. EXE at: src-tauri/target/release/penlive.exe
+8. Installer at: src-tauri/target/release/bundle/nsis/
+
+Or use: build-windows.bat (double-click)
+
+-----------------------------------------------------------------
+
+9. GITHUB ACTIONS SETUP
+=======================
+1. Create GitHub repository
+2. Upload all source files
+3. Create .github/workflows/build-windows.yml
+4. GitHub automatically builds EXE
+5. Download from Actions tab → Artifacts
+
+-----------------------------------------------------------------
+
+10. TROUBLESHOOTING
+===================
+Q: App won't start
+A: Install WebView2 Runtime from Microsoft
+
+Q: Webcam not detected
+A: Windows Settings → Privacy → Camera → Allow apps
+
+Q: Recording has no audio
+A: Check Microphone checkbox in Recording panel
+
+Q: AI not working
+A: Set API key in AI Settings (⚙️ button)
+
+Q: Build fails
+A: Install VS C++ Build Tools with "Desktop development with C++"
+
+Q: Print popup blocked
+A: PENLIVE uses iframe fallback — should work automatically
+
+-----------------------------------------------------------------
+
+11. LICENSE & COPYRIGHT
+=======================
+Copyright (c) 2026 Er. Raju Kumawat. All rights reserved.
+
+This software is proprietary. Unauthorized copying, modification,
+distribution, or use is strictly prohibited without written
+permission from the copyright holder.
+
+Author: Er. Raju Kumawat
+Version: 1.0.0 (V11)
+Build: Tauri 2.0 + Vanilla JS
+Modules: 37
+Features: 65+
+Size: ~15 MB (EXE)
+
+=================================================================
+  Made with ❤️ in India by Er. Raju Kumawat
+  PENLIVE — Professional Edition
+=================================================================
