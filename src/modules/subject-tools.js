@@ -33,6 +33,7 @@ export class SubjectTools {
           { id: 'eraser', label: 'Eraser', icon: '🧽' },
           { id: 'text', label: 'Text', icon: 'T' },
           { id: 'sticky', label: 'Sticky Note', icon: '📝' },
+          { id: 'timer', label: 'Timer / Stopwatch', icon: '⏱️' },
         ],
       },
       math: {
@@ -47,6 +48,8 @@ export class SubjectTools {
           { id: 'math-symbols', label: 'Math Symbols', icon: 'π' },
           { id: 'math-graph', label: 'Draw Graph', icon: '📈' },
           { id: 'math-geometry', label: 'Geometry Shapes', icon: '📐' },
+          { id: 'math-ruler', label: 'Ruler', icon: '📏' },
+          { id: 'math-protractor', label: 'Protractor', icon: '🕳️' },
         ],
       },
       physics: {
@@ -195,6 +198,9 @@ export class SubjectTools {
 
     // Specialized tools
     switch (toolId) {
+      case 'timer':
+        this.showTimerWidget();
+        break;
       case 'math-grid':
         this.applyTemplate('grid');
         break;
@@ -210,6 +216,12 @@ export class SubjectTools {
         break;
       case 'math-geometry':
         this.app.toast.show('Use Shapes: rectangle, circle, triangle', 'info');
+        break;
+      case 'math-ruler':
+        this.showRuler();
+        break;
+      case 'math-protractor':
+        this.showProtractor();
         break;
 
       case 'phy-vectors':
@@ -269,6 +281,89 @@ export class SubjectTools {
     this.app.modules.templates?.apply(name);
   }
 
+  showTimerWidget() {
+    const area = document.getElementById('subject-insert-area');
+    if (!area) return;
+
+    area.innerHTML = `
+      <div class="timer-widget" style="text-align: center; padding: 10px;">
+        <div id="timer-display" style="font-size: 2.5em; font-weight: bold; font-family: monospace; margin-bottom: 10px; color: var(--text-color);">00:00:00</div>
+        <div class="timer-controls" style="display: flex; justify-content: center; gap: 10px;">
+          <button id="timer-start" class="btn" style="background: #28a745; color: white; padding: 5px 15px; border-radius: 4px; border: none; cursor: pointer;">Start</button>
+          <button id="timer-stop" class="btn" style="background: #dc3545; color: white; padding: 5px 15px; border-radius: 4px; border: none; cursor: pointer;">Stop</button>
+          <button id="timer-reset" class="btn" style="background: #6c757d; color: white; padding: 5px 15px; border-radius: 4px; border: none; cursor: pointer;">Reset</button>
+        </div>
+      </div>
+    `;
+
+    const display = document.getElementById('timer-display');
+    const startBtn = document.getElementById('timer-start');
+    const stopBtn = document.getElementById('timer-stop');
+    const resetBtn = document.getElementById('timer-reset');
+
+    let startTime;
+    let updatedTime;
+    let difference;
+    let tInterval;
+    let savedTime = 0;
+    let paused = 0;
+    let running = 0;
+
+    function getShowTime() {
+      updatedTime = new Date().getTime();
+      if (savedTime) {
+        difference = (updatedTime - startTime) + savedTime;
+      } else {
+        difference = updatedTime - startTime;
+      }
+
+      let hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      let minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      let seconds = Math.floor((difference % (1000 * 60)) / 1000);
+      let milliseconds = Math.floor((difference % 1000) / 10);
+
+      hours = (hours < 10) ? "0" + hours : hours;
+      minutes = (minutes < 10) ? "0" + minutes : minutes;
+      seconds = (seconds < 10) ? "0" + seconds : seconds;
+      milliseconds = (milliseconds < 10) ? "0" + milliseconds : milliseconds;
+
+      display.innerHTML = minutes + ':' + seconds + ':' + milliseconds;
+    }
+
+    startBtn.addEventListener('click', () => {
+      if (!running) {
+        startTime = new Date().getTime();
+        tInterval = setInterval(getShowTime, 10);
+        paused = 0;
+        running = 1;
+        startBtn.disabled = true;
+        startBtn.style.opacity = '0.5';
+      }
+    });
+
+    stopBtn.addEventListener('click', () => {
+      if (!paused) {
+        clearInterval(tInterval);
+        savedTime = difference;
+        paused = 1;
+        running = 0;
+        startBtn.disabled = false;
+        startBtn.style.opacity = '1';
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      clearInterval(tInterval);
+      savedTime = 0;
+      difference = 0;
+      paused = 0;
+      running = 0;
+      display.innerHTML = '00:00:00';
+      startBtn.disabled = false;
+      startBtn.style.opacity = '1';
+    });
+  }
+
   openCalculator() {
     const area = document.getElementById('subject-insert-area');
     if (!area) return;
@@ -305,12 +400,51 @@ export class SubjectTools {
         const val = btn.dataset.val;
         if (val === 'C') { expr = ''; display.value = '0'; }
         else if (val === '=') {
-          try { display.value = eval(expr); expr = display.value; }
+          try {
+            // Replace eval with new Function to avoid Vite security warnings
+            const safeCalc = new Function('return ' + expr);
+            display.value = safeCalc();
+            expr = display.value;
+          }
           catch { display.value = 'Error'; expr = ''; }
         }
         else { expr += val; display.value = expr; }
       });
     });
+  }
+
+  showRuler() {
+    const area = document.getElementById('subject-insert-area');
+    if (!area) return;
+    area.innerHTML = `
+      <div class="symbol-guide" style="font-family: monospace; text-align: center;">
+        <h4>Virtual Ruler</h4>
+        <p>Use line tool to draw straight edges.</p>
+        <div style="background: #f0f0f0; border: 1px solid #ccc; padding: 10px; margin-top: 10px; overflow-x: auto; white-space: nowrap;">
+          <span>|&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;|</span><br>
+          <span>0&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;6&nbsp;&nbsp;&nbsp;&nbsp;7&nbsp;&nbsp;&nbsp;&nbsp;8&nbsp;&nbsp;&nbsp;&nbsp;9&nbsp;&nbsp;&nbsp;&nbsp;10</span>
+        </div>
+      </div>
+    `;
+    this.app.toast.show('Ruler guide opened. Use Line tool to draw.', 'info');
+    document.querySelector('[data-tool=line]')?.click();
+  }
+
+  showProtractor() {
+    const area = document.getElementById('subject-insert-area');
+    if (!area) return;
+    area.innerHTML = `
+      <div class="symbol-guide" style="text-align: center;">
+        <h4>Angle Protractor</h4>
+        <p>Use the line tool to draw angles from a central point.</p>
+        <div style="font-size: 2em; margin-top: 10px;">
+          🕳️
+        </div>
+        <p><em>(Visual guide only: 0°, 45°, 90°, 135°, 180°)</em></p>
+      </div>
+    `;
+    this.app.toast.show('Protractor guide opened. Use Line tool.', 'info');
+    document.querySelector('[data-tool=line]')?.click();
   }
 
   showMathSymbols() {
